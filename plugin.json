@@ -1,0 +1,38 @@
+{
+  "id":          "devprofiler",
+  "name":        "DevProfiler",
+  "version":     "2.0.0",
+  "description": "Painel flutuante de performance: mostra tempo PHP, queries MySQL e memória em todas as páginas do admin, sem sair da tela.",
+  "author":      "SanCal Produções",
+  "url":         "",
+  "requires":    "1.0.0",
+  "hooks": [
+    "layout.head",
+    "layout.footer_scripts"
+  ],
+  "settings": [
+    {
+      "key":      "enabled",
+      "type":     "select",
+      "label":    "Profiler ativo",
+      "options":  ["yes", "no"],
+      "required": true,
+      "hint":     "Desative quando não estiver analisando"
+    },
+    {
+      "key":      "slow_query_ms",
+      "type":     "number",
+      "label":    "Limiar de query lenta (ms)",
+      "required": false,
+      "hint":     "Queries acima deste valor são destacadas em vermelho. Padrão: 100"
+    },
+    {
+      "key":      "position",
+      "type":     "select",
+      "label":    "Posição do painel",
+      "options":  ["bottom-right", "bottom-left", "top-right", "top-left"],
+      "required": false,
+      "hint":     "Canto onde o painel flutuante aparece. Padrão: bottom-right"
+    }
+  ]
+}
